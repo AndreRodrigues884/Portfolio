@@ -1,0 +1,173 @@
+# André Rodrigues: projects in full
+
+> Software Engineer · Systems & AI Integration. Contact: andreprodrigues0512@gmail.com · https://github.com/AndreRodrigues884 · https://www.linkedin.com/in/andrerodrigues-dev/
+
+## CV Builder
+
+AI-Powered Resume Generator. A full-stack AI platform that helps users create professional resumes, optimize for ATS, match job descriptions, and prepare for interviews.
+
+URL: https://andrerodrigues884.github.io/Portfolio/#/projects/cv_builder
+
+Live demo: https://cvbuilder-ten-lime.vercel.app/
+
+Source code: https://github.com/AndreRodrigues884/cvbuilder
+
+### Overview
+
+**CVBuilder** is a full-stack AI-powered platform designed to help people throughout the entire job search process — from creating and optimizing CVs to preparing for interviews and planning career growth.
+The platform integrates several key technologies across the stack:
+- **Frontend:** Built with Next.js 15, TypeScript and Tailwind CSS, offering a responsive and modern experience across desktop and mobile.
+- **Backend:** Next.js API Routes with Supabase (PostgreSQL) for data management and authentication.
+- **AI Integration:** Groq API (LLaMA 3.3 70B) for analysis and generation, Mistral OCR for PDF text extraction.
+**Main features include:**
+- **CV Builder:** Step-by-step wizard to create professional CVs with PDF export.
+- **AI Review:** Instant ATS score, keyword analysis, strengths, weaknesses and improvement suggestions.
+- **Job Match:** Adapts the CV to a specific job description using AI — without fabricating information.
+- **Career Copilot:** Personalized career plan with skills to learn, certifications and action phases.
+- **Interview Prep:** AI-generated interview questions for specific roles with per-answer feedback and scoring.
+- **Application Tracker:** Track all job applications and manage their status in one place.
+The goal of CVBuilder is to be the all-in-one assistant for job seekers — helping them stand out, prepare confidently, and land their next role.
+
+### Stack
+
+Next Js, TypeScript, Tailwind CSS, Supabase, Groq API, Mistral OCR, Zustand, Puppeteer, Vercel
+
+## Saldo
+
+Invoicing & Expense Management. An invoicing and expense management system for small businesses, with a Spring Boot API, an Angular frontend and PostgreSQL. The whole system starts with a single Docker command.
+
+URL: https://andrerodrigues884.github.io/Portfolio/#/projects/saldo
+
+Source code: https://github.com/AndreRodrigues884/faturacao
+
+### Overview
+
+**Saldo** is an invoicing and expense management system built for a service company with 5 to 20 people that wants to track what it bills and what it spends in one place, and see month by month whether it is making money.
+It follows Portuguese invoicing rules (VAT per rate, invoice series, gapless sequential numbering). It is a **demo project**: it is not certified by the Portuguese Tax Authority (AT) and must not be used for real invoicing.
+**Main features include:**
+- **Invoices:** drafts with dynamic lines, issuing with a sequential number per series and year (`FT 2026/0001`), payment, cancellation with a reason and overdue detection.
+- **Expenses:** recorded from the supplier's document, by category and payment method, with supplier VAT number validation.
+- **Catalogue:** clients with Portuguese VAT number check-digit validation, products and services with VAT rates (23%, 13%, 6%) and categories.
+- **Dashboard:** yearly revenue, expenses and result, receivables, a monthly chart, expenses by category and the most overdue invoices.
+- **Users:** JWT authentication, Admin and User roles, account management, password change and reset.
+
+### Technical highlights
+
+- **Gapless numbering under concurrency:** Two simultaneous issue requests never get the same number, and a failed issue never leaves a gap. Proven by an integration test that fires 20 simultaneous issue requests against a real PostgreSQL database.
+- **Money handled with care:** BigDecimal and NUMERIC(12,2) across the backend with explicit HALF_UP rounding, VAT calculated per line as in real documents, and integer cents for the totals preview in the frontend to avoid floating-point errors.
+- **Rich domain model:** An issued invoice cannot be changed or deleted, regardless of where the request comes from, because the rule lives in the entity and not in the controller.
+- **Layered security:** BCrypt password hashing, secrets in environment variables, admin-only rules centralised in the SecurityFilterChain, and one login error message so the API never reveals which accounts exist.
+- **Performance and integrity:** Pagination with a maximum page size, sorting restricted to an allow-list, open-in-view disabled, and aggregations computed by the database with indexes on the queried columns.
+- **Tested against real infrastructure:** JUnit 5, AssertJ, MockMvc and Spring Security Test, with Testcontainers running the integration tests against a real PostgreSQL database.
+
+### Stack
+
+Java 21, Spring Boot 4, Spring Security, Hibernate 7, Angular 22, Angular Material, RxJS, Chart.js, PostgreSQL 17, Flyway, JUnit 5, Testcontainers, Docker, nginx
+
+## Treker App
+
+React Native Training Log. Gym and swimming in one training log for self-coached athletes, built with React Native and Expo. Log a session or a swim time, see personal records as they happen and follow your progress in a single history.
+
+URL: https://andrerodrigues884.github.io/Portfolio/#/projects/treker_app
+
+### Overview
+
+**Treker App** is a mobile training log for self-coached athletes, built with React Native and Expo on top of Supabase. Gym and swimming live in one place: log a gym session or a swim time, see records as they happen, and follow your progress across both sports in a single history.
+**Gym**
+- **Sessions from saved workouts**, grouped into folders and reordered by dragging.
+- **Progress on every set:** each exercise is compared with the last time you did it ("4 of 6 exercises progressed").
+- **Records:** a personal record when the estimated one-rep max (1RM) goes up, highlighted as it happens.
+- **Exercise library** of 68 common exercises in English and Portuguese, plus your own.
+- **Safe on bad connections:** the session in progress is kept as a draft on the phone until the server confirms it.
+**Swimming**
+- **Race and training times** for short course (25 m), long course (50 m) and yards, never mixed.
+- **Fast time entry,** digits only, like a stopwatch (`10245` → `1:02.45`).
+- **Sanity checks:** a time faster than the world record is refused (limits from World Aquatics), and a time over 3× the record asks for confirmation.
+- **One screen per event** with your record, your last time and a chart where faster is higher.
+**Everywhere**
+- **One history for both sports:** Today (weekly goal), Calendar, Records, Statistics and Profile.
+- **Statistics:** workouts per week against your goal, the strength trend of up to 5 exercises, volume per muscle group and your most used workouts.
+- **Passwordless sign-in** with a 6-digit email code, English and Portuguese, metric or imperial units.
+- **Accessible:** every chart has a spoken summary, and every control has a label.
+
+### Technical highlights
+
+- **The database is the source of truth:** Personal records are computed by Postgres triggers, and screens read ready-made results from SQL functions instead of loading every set or time.
+- **Security in the database:** Every table has Row Level Security, and write functions run as the caller (security invoker), so a user can never reach another user's data.
+- **Idempotent writes:** Ids are created on the phone, so retrying after a network failure never duplicates a workout, and the session in progress stays as a local draft until the server confirms it.
+- **Shared rules, tested twice:** Rules that exist both in the app and in Postgres, like swim events and progress, are tested against the same JSON fixtures by Jest and by pgTAP.
+- **Thin screens, pure core:** Screens are routes only (Expo Router). Business logic lives in a pure, unit-tested core, and each feature has one repository that is the only caller of Supabase, wrapped in TanStack Query hooks for cache, retries and pagination.
+- **CI and builds:** GitHub Actions runs the checks, and EAS Build produces the app builds.
+
+### Stack
+
+Expo SDK 58, React Native 0.88, TypeScript, Expo Router, TanStack Query, Supabase, Jest, pgTAP, GitHub Actions
+
+## Learnly
+
+AI Micro-Learning Platform. An AI micro-learning platform that turns PDFs into flashcards through a RAG pipeline and schedules reviews with spaced repetition (SM-2). Built during my curricular internship at CIP/IPP.
+
+URL: https://andrerodrigues884.github.io/Portfolio/#/projects/learnly
+
+Source code: https://github.com/AndreRodrigues884/Learnly
+
+### Overview
+
+**Learnly** is an AI-powered micro-learning platform focused on long-term memory retention. It generates study material automatically from PDFs and organizes review sessions with spaced repetition.
+Developed during my curricular internship at the **Centre for Pedagogical Innovation of the Polytechnic Institute of Porto (CIP/IPP)**.
+**The problem**
+Students spend hours turning slides, PDFs and notes into something they can actually review. Learnly automates that process: it extracts the content from PDFs, generates flashcards with AI and schedules reviews with SM-2, a scientifically validated spaced repetition algorithm.
+**Main features include:**
+- **Automatic content extraction** from PDF files.
+- **RAG-generated flashcards**, approved by a teacher before they are published.
+- **Spaced repetition** based on the SM-2 algorithm.
+- **Offline-first PWA**: Dexie.js (IndexedDB) stores data locally and a `useOfflineSync` composable syncs it with the server when the connection returns.
+- **Gamification** with streaks to encourage consistent study.
+- **Role-based access control (RBAC)** through Directus.
+
+### Technical decisions
+
+- **Deck isolation with parent_id:** During development, flashcard generation could mix content from different decks. I fixed it by filtering retrieval by parent_id in the Langflow webhooks.
+- **Local LLMs with a cloud fallback:** Ollama runs local models for offline or private generation, with Groq (llama-3.3-70b-versatile) as the production fallback.
+- **Custom PDF extraction:** I built a custom Directus extension with unpdf after testing and discarding alternatives with lower extraction fidelity.
+- **Offline-first by design:** Dexie.js keeps the app usable without a connection, and the useOfflineSync composable reconciles local and server state when it comes back.
+
+### Stack
+
+Nuxt 3, Vue.js, TypeScript, Directus, Langflow, Qdrant, nomic-embed-text, Groq API, Ollama, Dexie.js, Vitest, Docker
+
+## Pit Viewer
+
+3D Open-Pit Mine Viewer. An interactive 3D viewer for an open-pit mine block model: inspect blocks, measure distances, slice through the model and play a mining challenge that uses the same precedence rule real pit-optimisation tools rely on.
+
+URL: https://andrerodrigues884.github.io/Portfolio/#/projects/pit_viewer
+
+Live demo: https://pitviewer.vercel.app/
+
+Source code: https://github.com/AndreRodrigues884/Pit-Viewer
+
+### Overview
+
+**Pit Viewer** is an interactive 3D viewer for an open-pit mine block model, built with three.js, React and TypeScript. A benched pit made of around 10,000 blocks can be inspected, measured, sliced and mined.
+**Main features include:**
+- **Instanced terrain:** one `InstancedMesh` per block type, so the whole pit takes 3 draw calls.
+- **Two cameras:** perspective and orthographic with orbit controls; switching keeps the same framing.
+- **Lighting and shadows:** ambient and directional light with a shadow map that can be turned off.
+- **Block selection:** raycasting shows the type, position, grade, tonnage and economic value of the clicked block.
+- **Distance measurement** between two points on the terrain, with markers and a connecting line.
+- **Extraction challenge:** mine blocks to reach an ore target within a block budget and stay profitable. A block can only be mined once the 3 × 3 blocks above it are gone, a 45° slope.
+- **Settings panel:** hide block types to reveal the ore body, cut a live cross-section and regenerate the model with different pit and ore-body parameters.
+Blocks are 10 m cubes with a density of 2.7 t/m³. The ore body is a synthetic ellipsoid with grades from 0.3 % to 2 % Cu, and prices and costs are illustrative.
+
+### Technical highlights
+
+- **React for state, three.js for the scene:** three.js lives in a plain TypeScript module with a small imperative API (setCameraMode, loadModel, resetGame…). The React wrapper creates it once, forwards each prop change to the matching method, keeps callbacks in a ref and disposes every GPU resource on unmount, so the scene is never rebuilt on a re-render.
+- **O(1) block removal:** A raycast against an InstancedMesh returns an instanceId that maps back to the block's data. Mining a block swaps it with the last instance and decreases mesh.count: no buffer reallocation.
+- **Precedence by induction:** A block is mineable only when the 3 × 3 blocks on the level above are gone. Checking one level is enough, because those blocks had to satisfy the same rule, so the full 45° cone follows by induction.
+- **A cross-section that respects picking:** A THREE.Plane is passed to the materials as a clipping plane and the slider only updates its constant. The cut snaps to block boundaries, clipShadows hides the shadows of clipped blocks, and picking skips anything you cannot see.
+- **Rendering-free domain logic:** Economy, precedence, excavation and the win/loss rules have no dependency on rendering, so they are covered by fast Vitest unit tests.
+- **WebGL tested end to end:** A Playwright test opens the app, clicks a block and checks the panel. It runs Chromium with SwiftShader, so WebGL works without a GPU.
+
+### Stack
+
+three.js, React, TypeScript, Vite, Vitest, Playwright, Vercel

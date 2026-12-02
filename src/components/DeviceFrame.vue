@@ -1,9 +1,5 @@
 <template>
-  <div class="stage relative border border-line bg-surface overflow-hidden">
-    <span class="corner tl"></span>
-    <span class="corner tr"></span>
-    <span class="corner bl"></span>
-    <span class="corner br"></span>
+  <div class="stage relative rounded-xl border bg-muted/40 overflow-hidden">
     <div class="stage-grid" aria-hidden="true"></div>
 
     <!-- Browser window -->
@@ -40,7 +36,7 @@
           <i class="island" aria-hidden="true"></i>
         </div>
       </div>
-      <span v-if="device.status" class="inline-flex items-center gap-2 font-mono text-[12px] text-dim">
+      <span v-if="device.status" class="inline-flex items-center gap-2 font-mono text-[12px] text-muted-foreground">
         <i class="status-dot" :style="{ background: statusColor, color: statusColor }"></i>{{ device.status }}
       </span>
     </div>
@@ -70,8 +66,8 @@ const mediaStyle = computed(() => {
   return props.device.cropTop ? { marginTop: `-${(props.device.cropTop / w) * 100}%` } : {}
 })
 
-const STATUS_COLORS = { live: 'var(--color-teal)', beta: 'var(--color-teal)' }
-const statusColor = computed(() => STATUS_COLORS[props.device.status] || 'var(--color-amber)')
+const STATUS_COLORS = { live: '#10b981', beta: '#10b981' }
+const statusColor = computed(() => STATUS_COLORS[props.device.status] || 'var(--highlight)')
 </script>
 
 <style scoped>
@@ -79,8 +75,8 @@ const statusColor = computed(() => STATUS_COLORS[props.device.status] || 'var(--
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(var(--color-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 20%, transparent 80%);
   opacity: 0.45;
@@ -90,11 +86,11 @@ const statusColor = computed(() => STATUS_COLORS[props.device.status] || 'var(--
 /* Browser */
 .browser {
   position: relative;
-  border: 1px solid var(--color-line-strong);
+  border: 1px solid var(--border-strong);
   border-radius: 10px;
   overflow: hidden;
-  background: #0d1117;
-  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.02);
+  background: var(--chrome);
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.35);
 }
 .browser-bar {
   display: flex;
@@ -102,8 +98,8 @@ const statusColor = computed(() => STATUS_COLORS[props.device.status] || 'var(--
   gap: 12px;
   height: 44px;
   padding: 0 14px;
-  background: #0d1117;
-  border-bottom: 1px solid var(--color-line);
+  background: var(--chrome);
+  border-bottom: 1px solid var(--border);
 }
 .light { width: 11px; height: 11px; border-radius: 9999px; display: block; }
 .browser-url {
@@ -114,11 +110,11 @@ const statusColor = computed(() => STATUS_COLORS[props.device.status] || 'var(--
   text-align: center;
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--color-dim);
+  color: var(--muted-foreground);
   padding: 4px 12px;
-  border: 1px solid var(--color-line);
+  border: 1px solid var(--border);
   border-radius: 6px;
-  background: var(--color-bg);
+  background: var(--background);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -130,7 +126,7 @@ const statusColor = computed(() => STATUS_COLORS[props.device.status] || 'var(--
   flex-shrink: 0;
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--color-text);
+  color: var(--foreground);
 }
 .status-dot {
   width: 8px;
@@ -139,20 +135,20 @@ const statusColor = computed(() => STATUS_COLORS[props.device.status] || 'var(--
   display: inline-block;
   box-shadow: 0 0 8px currentColor;
 }
-.screen { position: relative; overflow: hidden; background: var(--color-bg); }
+.screen { position: relative; overflow: hidden; background: var(--background); }
 .screen video, .screen img { display: block; width: 100%; height: auto; }
 
-/* Phone */
+/* Phone: always a dark device, in both themes */
 .phone {
   position: relative;
   padding: 11px;
   border-radius: 46px;
   background: #0b0e13;
-  border: 1px solid var(--color-line-strong);
+  border: 1px solid #2a3140;
   box-shadow:
-    0 30px 70px -25px rgba(0, 0, 0, 0.9),
-    0 0 0 6px #10151f,
-    0 0 0 7px var(--color-line);
+    0 30px 70px -28px rgba(0, 0, 0, 0.45),
+    0 0 0 6px #1b212c,
+    0 0 0 7px var(--border-strong);
 }
 .phone-screen {
   position: relative;
@@ -177,7 +173,7 @@ const statusColor = computed(() => STATUS_COLORS[props.device.status] || 'var(--
   position: absolute;
   width: 3px;
   border-radius: 2px;
-  background: var(--color-line-strong);
+  background: var(--border-strong);
 }
 .phone-btn.left { left: -9px; }
 .phone-btn.right { right: -9px; top: 140px; height: 70px; }

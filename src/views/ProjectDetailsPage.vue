@@ -1,22 +1,21 @@
 <template>
   <div>
     <Header />
-    <div class="flex items-center pt-28 pb-4 px-4">
-      <button
-        @click="goBack"
-        class="font-mono text-[13px] text-dim hover:text-teal transition-colors cursor-pointer"
-      >
-        &larr; Back
-      </button>
+    <div class="flex items-center pt-24 pb-2 px-4">
+      <Button variant="ghost" size="sm" class="-ml-3 text-muted-foreground" @click="goBack">
+        <ArrowLeft /> All projects
+      </Button>
     </div>
-    <ProjectDetails v-if="project" :project="project" :links="links" @back="goBack" />
-    <div v-else class="px-4 pb-8 font-mono text-[14px] text-dim">// Project not found.</div>
+    <ProjectDetails v-if="project" :project="project" :links="links" />
+    <div v-else class="px-4 pb-8 font-mono text-[14px] text-muted-foreground">// Project not found.</div>
     <Footer />
   </div>
 </template>
 
 <script setup>
 import { computed } from 'vue'
+import { ArrowLeft } from '@lucide/vue'
+import { Button } from '@/components/ui/button'
 import { useRoute, useRouter } from 'vue-router'
 import Header from '../components/Header.vue'
 import Footer from '../components/Footer.vue'
@@ -37,7 +36,7 @@ const links = computed(() => {
     list.push({ label: 'Live Demo', href: project.value.demoLink })
   }
   if (project.value.externalLink) {
-    const label = project.value.externalType === 'behance' ? 'Full Project on Behance' : 'See code on GitHub'
+    const label = project.value.externalType === 'github' ? 'See code on GitHub' : 'Source code'
     list.push({ label, href: project.value.externalLink })
   }
   return list

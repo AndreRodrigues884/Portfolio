@@ -1,22 +1,18 @@
 <template>
   <Header></Header>
 
-  <div class="flex flex-col pt-28 pb-4 px-4">
-    <button @click="goBack" class="self-start font-mono text-[13px] text-dim hover:text-teal transition-colors cursor-pointer mb-10">
-      &larr; Back
-    </button>
+  <div class="flex flex-col pt-24 pb-4 px-4">
+    <Button variant="ghost" size="sm" class="self-start -ml-3 mb-8 text-muted-foreground" @click="goBack">
+      <ArrowLeft /> Back
+    </Button>
     <p class="section-label mb-2.5">// Background</p>
     <h1 class="font-display text-[32px] sm:text-[40px] font-semibold text-text">About</h1>
   </div>
 
   <!-- About me -->
   <section class="flex flex-col lg:flex-row gap-12 items-center px-4 py-12">
-    <div class="relative flex-shrink-0 w-56 h-56 lg:w-64 lg:h-64 p-3">
+    <div class="relative flex-shrink-0 w-52 h-52 lg:w-60 lg:h-60 rounded-full p-2 border bg-card shadow-sm">
       <img src="../assets/img/cadu.png" alt="André Rodrigues" class="w-full h-full rounded-full object-cover" />
-      <span class="corner tl"></span>
-      <span class="corner tr"></span>
-      <span class="corner bl"></span>
-      <span class="corner br"></span>
     </div>
 
     <div class="flex flex-col gap-4 w-full">
@@ -42,18 +38,13 @@
     <h2 class="font-display text-[26px] sm:text-[32px] font-semibold text-text mb-10">What I studied</h2>
 
     <div class="flex flex-col gap-4">
-      <div v-for="course in education" :key="course.title"
-        class="card-hover relative flex flex-col gap-3 p-6 bg-surface border border-line hover:border-line-strong transition-colors duration-150">
-        <span class="corner tl"></span>
-        <span class="corner tr"></span>
-        <span class="corner bl"></span>
-        <span class="corner br"></span>
+      <Card v-for="course in education" :key="course.title" class="gap-3 p-6 transition-colors hover:border-line-strong">
         <span class="font-mono text-[12px] text-teal">{{ course.period }}</span>
         <div class="flex flex-col gap-1">
           <span class="font-display text-[16px] sm:text-[18px] font-semibold text-text">{{ course.title }}</span>
           <span class="text-[13px] sm:text-[14px] text-dim">{{ course.school }}</span>
         </div>
-      </div>
+      </Card>
     </div>
   </section>
 
@@ -71,7 +62,7 @@
         <ul class="skill-grid">
           <li v-for="skill in group.skills" :key="skill.name" class="group flex flex-col items-center gap-2.5">
             <span class="skill-tile">
-              <img :src="skill.icon" alt="" :class="['w-9 h-9 object-contain', { 'invert': skill.invert }]" />
+              <img :src="skill.icon" alt="" :class="['w-9 h-9 object-contain', { 'dark:invert': skill.invert }]" />
             </span>
             <span class="font-mono text-[11px] sm:text-[12px] text-dim group-hover:text-text text-center transition-colors">{{ skill.name }}</span>
           </li>
@@ -84,7 +75,7 @@
   <section class="flex flex-col px-4 py-12">
     <div class="flex items-center gap-4 mb-8">
       <span class="font-mono text-[12px] text-teal">03</span>
-      <span class="flex-1 h-px bg-line"></span>
+      <Separator class="flex-1" />
       <span class="font-mono text-[12px] tracking-[0.2em] text-faint">OFF DUTY</span>
     </div>
     <h2 class="font-display text-[44px] sm:text-[60px] font-bold leading-[0.98] tracking-[-0.02em] text-text">
@@ -96,13 +87,9 @@
 
     <!-- Hobbies: one row of four, wider than the text column -->
     <div class="hobbies-bleed grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-      <article v-for="(hobby, i) in hobbies" :key="hobby.title"
-        class="card-hover relative flex flex-col bg-surface border border-line hover:border-line-strong transition-colors">
-        <span class="corner tl"></span>
-        <span class="corner tr"></span>
-        <span class="corner bl"></span>
-        <span class="corner br"></span>
-        <div class="relative aspect-[4/3] overflow-hidden border-b border-line bg-bg">
+      <Card v-for="(hobby, i) in hobbies" :key="hobby.title" as="article"
+        class="gap-0 py-0 overflow-hidden transition-colors hover:border-line-strong">
+        <div class="relative aspect-[4/3] overflow-hidden border-b bg-muted">
           <img v-if="hobby.image" :src="hobby.image" :alt="hobby.imageAlt" loading="lazy" class="w-full h-full object-cover" :style="{ objectPosition: hobby.imagePosition || 'center' }" />
           <div v-else class="film-header" aria-hidden="true">
             <span class="film-dots"><i style="background:#ff8000"></i><i style="background:#00e054"></i><i style="background:#40bcf4"></i></span>
@@ -120,7 +107,7 @@
           <a v-if="hobby.href" :href="hobby.href" target="_blank" rel="noopener noreferrer" class="mono-link mt-auto pt-5 self-start">{{ hobby.linkLabel }} &nearr;</a>
           <router-link v-else-if="hobby.to" :to="hobby.to" class="mono-link mt-auto pt-5 self-start">{{ hobby.linkLabel }} &rarr;</router-link>
         </div>
-      </article>
+      </Card>
     </div>
   </section>
 
@@ -132,6 +119,10 @@ import Footer from '../components/Footer.vue'
 import Header from '../components/Header.vue'
 
 import { useRouter } from 'vue-router'
+import { ArrowLeft } from '@lucide/vue'
+import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
+import { Separator } from '@/components/ui/separator'
 
 import { skillGroups } from '../data/skills.js'
 import runningPhoto from '../assets/img/offduty_running.jpg'
@@ -211,8 +202,10 @@ function goBack() {
   justify-content: center;
   width: 100%;
   aspect-ratio: 1;
-  background: var(--color-surface);
-  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
   transition: border-color 0.15s ease, transform 0.15s ease;
 }
 .skill-grid {
@@ -223,7 +216,7 @@ function goBack() {
 @media (max-width: 420px) {
   .skill-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 12px; }
 }
-.group:hover .skill-tile { border-color: var(--color-line-strong); transform: translateY(-2px); }
+.group:hover .skill-tile { border-color: var(--border-strong); transform: translateY(-2px); }
 .photo-caption {
   position: absolute;
   left: 10px;
@@ -231,9 +224,10 @@ function goBack() {
   padding: 3px 8px;
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--color-text);
-  background: rgba(10, 14, 20, 0.75);
-  border: 1px solid var(--color-line);
+  color: #fff;
+  background: rgba(10, 14, 20, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
   backdrop-filter: blur(4px);
 }
 /* Header for cards without a photo: a film strip with Letterboxd's three dots */
@@ -244,13 +238,14 @@ function goBack() {
   align-items: center;
   justify-content: center;
   background:
-    repeating-linear-gradient(90deg, transparent 0 14px, rgba(255, 255, 255, 0.05) 14px 22px) top / 100% 14px no-repeat,
-    repeating-linear-gradient(90deg, transparent 0 14px, rgba(255, 255, 255, 0.05) 14px 22px) bottom / 100% 14px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 14px, color-mix(in oklab, var(--foreground) 7%, transparent) 14px 22px) top / 100% 14px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 14px, color-mix(in oklab, var(--foreground) 7%, transparent) 14px 22px) bottom / 100% 14px no-repeat,
     radial-gradient(ellipse 70% 60% at 50% 50%, rgba(64, 188, 244, 0.08), transparent 70%),
     var(--color-bg);
 }
 .film-dots { display: flex; }
-.film-dots i { width: 30px; height: 30px; border-radius: 9999px; display: block; margin: 0 -4px; mix-blend-mode: screen; opacity: 0.9; }
+.film-dots i { width: 30px; height: 30px; border-radius: 9999px; display: block; margin: 0 -4px; opacity: 0.9; }
+.dark .film-dots i { mix-blend-mode: screen; }
 .hobbies-bleed {
   width: min(1100px, calc(100vw - 32px));
   margin-left: calc(50% - min(550px, 50vw - 16px));

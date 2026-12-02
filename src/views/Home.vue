@@ -5,25 +5,28 @@
   <section class="relative pt-28 pb-24 mb-8 flex justify-center px-4">
     <div class="hero-grid" aria-hidden="true"></div>
     <div class="relative flex flex-col items-center text-center max-w-[720px]">
-      <div class="relative w-40 h-40 sm:w-44 sm:h-44 p-3 mb-8 animate-scale-in">
+      <div class="relative w-36 h-36 sm:w-40 sm:h-40 mb-8 rounded-full p-1.5 border bg-card shadow-sm animate-scale-in">
         <img src="../assets/img/cadu.png" alt="André Rodrigues" class="w-full h-full rounded-full object-cover" />
-        <span class="corner tl"></span>
-        <span class="corner tr"></span>
-        <span class="corner bl"></span>
-        <span class="corner br"></span>
       </div>
-      <h1 class="font-display text-[40px] sm:text-[56px] lg:text-[64px] font-bold tracking-[-0.01em] leading-tight text-text animate-fade-in-up stagger-1">
-        André Rodrigues
+      <Badge variant="outline" class="mb-5 gap-2 bg-card animate-fade-in-up">
+        <span class="size-2 rounded-full bg-emerald-500" aria-hidden="true"></span> Open to {{ profile.openTo }}
+      </Badge>
+      <h1 class="font-display text-[40px] sm:text-[56px] lg:text-[64px] font-bold tracking-[-0.01em] leading-tight text-foreground animate-fade-in-up stagger-1">
+        {{ profile.name }}
       </h1>
-      <p class="font-display text-[18px] sm:text-[22px] font-medium text-dim mt-2 mb-6 animate-fade-in-up stagger-2">
-        Software Engineer · Systems &amp; AI Integration
+      <p class="font-display text-[18px] sm:text-[22px] font-medium text-muted-foreground mt-2 mb-6 animate-fade-in-up stagger-2">
+        {{ profile.role }}
       </p>
       <p class="text-[15px] sm:text-[16px] text-dim max-w-[560px] mb-10 animate-fade-in-up stagger-3">
-        I design and build reliable backends, scalable architectures and <span class="text-text font-medium">AI-integrated</span> products.
+        I design and build reliable backends, scalable architectures and <span class="text-foreground font-medium">AI-integrated</span> products.
       </p>
-      <div class="flex flex-wrap justify-center gap-3.5 animate-fade-in-up stagger-4">
-        <router-link to="/projects" class="btn btn-primary">See the work</router-link>
-        <a href="mailto:andreprodrigues0512@gmail.com" class="btn btn-ghost">Get in touch</a>
+      <div class="flex flex-wrap justify-center gap-3 animate-fade-in-up stagger-4">
+        <Button as-child size="lg">
+          <router-link to="/projects">See the work <ArrowRight /></router-link>
+        </Button>
+        <Button variant="outline" size="lg" @click="scrollToContact">
+          <Mail /> Get in touch
+        </Button>
       </div>
     </div>
   </section>
@@ -32,15 +35,17 @@
   <section class="flex flex-col px-4 py-16">
     <div class="mb-12">
       <p class="section-label mb-2.5">// 01 — Selected work</p>
-      <h2 class="font-display text-[28px] sm:text-[36px] font-semibold text-text">Projects</h2>
+      <h2 class="font-display text-[28px] sm:text-[36px] font-semibold text-foreground">Projects</h2>
     </div>
 
     <div class="flex flex-col gap-6 max-w-5xl mx-auto w-full">
       <ProjectCard v-for="project in featuredProjects" :key="project.id" :project="project" />
     </div>
 
-    <div class="flex justify-end max-w-5xl mx-auto w-full mt-8">
-      <router-link to="/projects" class="mono-link">See all projects &rarr;</router-link>
+    <div class="flex justify-center max-w-5xl mx-auto w-full mt-8">
+      <Button as-child variant="outline">
+        <router-link to="/projects">See all {{ projects.length }} projects <ArrowRight /></router-link>
+      </Button>
     </div>
   </section>
 
@@ -48,19 +53,19 @@
   <section class="flex flex-col px-4 py-16">
     <div class="mb-10">
       <p class="section-label mb-2.5">// 02 — Toolbox</p>
-      <h2 class="font-display text-[28px] sm:text-[36px] font-semibold text-text">Tech stack</h2>
+      <h2 class="font-display text-[28px] sm:text-[36px] font-semibold text-foreground">Tech stack</h2>
     </div>
 
     <ul class="flex flex-col">
       <li v-for="group in toolbox" :key="group.title"
-        class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 py-4 border-b border-line">
+        class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 py-4 border-b">
         <span class="font-mono text-[12px] tracking-[0.04em] text-faint sm:w-[130px] shrink-0">{{ group.title }}</span>
         <div class="flex flex-wrap gap-2">
-          <span v-for="skill in group.skills" :key="skill.name"
-            class="inline-flex items-center gap-2 px-2.5 py-1.5 bg-surface border border-line">
-            <img :src="skill.icon" alt="" :class="['w-4 h-4 object-contain', { 'invert': skill.invert }]" />
-            <span class="font-mono text-[12px] text-dim">{{ skill.name }}</span>
-          </span>
+          <Badge v-for="skill in group.skills" :key="skill.name" variant="outline"
+            class="gap-2 px-2.5 py-1 bg-card font-mono font-normal text-[12px] text-dim">
+            <img :src="skill.icon" alt="" :class="['!size-4 object-contain', { 'dark:invert': skill.invert }]" />
+            {{ skill.name }}
+          </Badge>
         </div>
       </li>
     </ul>
@@ -74,11 +79,11 @@
   <section class="flex flex-col px-4 py-16">
     <div class="mb-10">
       <p class="section-label mb-2.5">// 03 — Background</p>
-      <h2 class="font-display text-[28px] sm:text-[36px] font-semibold text-text">About</h2>
+      <h2 class="font-display text-[28px] sm:text-[36px] font-semibold text-foreground">About</h2>
     </div>
 
     <div class="flex flex-col gap-6 w-full">
-      <p class="text-[15px] sm:text-[16px] text-dim leading-relaxed">
+      <p class="text-[15px] sm:text-[16px] text-muted-foreground leading-relaxed">
         Hi, my name is André Rodrigues, I'm 22 years old. I recently graduated with a Bachelor's Degree
         in Technologies and Information Systems for the Web from P.Porto. During my studies and
         curricular internship, I built full-stack web and mobile projects.
@@ -88,7 +93,7 @@
       </p>
       <ul class="flex flex-col">
         <li v-for="fact in facts" :key="fact.label"
-          class="flex justify-between gap-4 py-3 border-b border-line text-[14px] text-text">
+          class="flex justify-between gap-4 py-3 border-b text-[14px] text-foreground">
           <span class="font-mono text-[12px] tracking-[0.04em] text-faint">{{ fact.label }}</span>
           <span class="text-right">{{ fact.value }}</span>
         </li>
@@ -108,23 +113,30 @@
 
 <script setup>
 import { computed } from 'vue'
+import { ArrowRight, Mail } from '@lucide/vue'
 import Header from '../components/Header.vue'
 import Footer from '../components/Footer.vue'
 import ProjectCard from '../components/ProjectCard.vue'
-import { projects } from '../data/projects.js'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { projects, FEATURED } from '../data/projects.js'
 import { skillGroups } from '../data/skills.js'
+import { profile } from '../data/profile.js'
 
-// Projects featured on the home page, in this order
-const FEATURED = ['cv_builder', 'saldo', 'treker_app']
 const featuredProjects = computed(() => FEATURED.map(slug => projects.find(p => p.slug === slug)).filter(Boolean))
 
 // Compact version of the About page's skills: only the ones marked for the home page
 const toolbox = skillGroups.map(group => ({ ...group, skills: group.skills.filter(skill => skill.home) }))
 
+// The router uses the URL hash, so "#contact" would change route: scroll instead
+function scrollToContact() {
+  document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
+}
+
 const facts = [
-  { label: 'Location', value: 'Portugal' },
+  { label: 'Location', value: profile.location },
   { label: 'Focus', value: 'Full Stack, Backend, AI products' },
   { label: 'Education', value: 'BSc Web Information Systems, P.Porto' },
-  { label: 'Open to', value: 'Software Engineer roles' },
+  { label: 'Open to', value: profile.openTo },
 ]
 </script>

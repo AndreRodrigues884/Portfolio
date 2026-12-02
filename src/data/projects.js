@@ -6,8 +6,6 @@ import saldo_img from '../assets/img/saldo1.png'
 import saldoInvoices from '../assets/img/saldo2.png'
 import saldoExpenses from '../assets/img/saldo3.png'
 import saldoVideo from '../assets/video/saldo.mp4'
-import dataStructures_img from '../assets/img/code1.png'
-import dataStructuresVideo from '../assets/video/code.mp4'
 
 import reactNativeIcon from '../assets/img/react.png'
 import expressIcon from '../assets/img/express.png'
@@ -35,7 +33,6 @@ import * as saldoMap from './saldoArchitecture.js'
 import * as learnlyMap from './learnlyArchitecture.js'
 import * as cvbuilderMap from './cvbuilderArchitecture.js'
 import postgreIcon from '../assets/img/postgre.svg'
-import pythonIcon from '../assets/img/python.svg'
 import viteIcon from '../assets/img/vite.svg'
 import threejsIcon from '../assets/img/si_threedotjs.svg'
 import pitViewer_img from '../assets/img/pit-viewer1.png'
@@ -54,7 +51,10 @@ import reactQueryIcon from '../assets/img/si_reactquery.svg'
 import jestIcon from '../assets/img/si_jest.svg'
 import githubActionsIcon from '../assets/img/si_githubactions.svg'
 
-// Order of the Projects page (the home page picks its featured projects by slug)
+// The three main projects, in this order: shown on the home page and first on the Projects page
+export const FEATURED = ['cv_builder', 'saldo', 'treker_app']
+
+// Order of every project (the featured ones are pulled out of it where needed)
 export const projects = [
   {
     id: 4,
@@ -420,71 +420,6 @@ export const projects = [
       { name: 'Vite', icon: viteIcon },
       { name: 'Vitest', icon: vitestIcon },
       { name: 'Playwright' },
-      { name: 'Vercel', icon: vercelIcon },
-    ]
-  },
-  {
-    id: 6,
-    slug: 'data_structures',
-    title: 'Data Structures',
-    subtitle: 'Interactive Visualizer',
-    summary: 'An interactive platform to see, understand and play with 14 fundamental data structures, each with an explanation, a diagram, a step-by-step animation and a tested reference implementation.',
-    tags: ['Vue 3', 'TypeScript', 'Tailwind CSS', 'Vitest'],
-    externalType: 'github',
-    externalLink: 'https://github.com/AndreRodrigues884/data-structures',
-    link: '/projects/6',
-    image: dataStructures_img,
-    background_image: dataStructuresVideo,
-    device: { type: 'browser', url: 'localhost:5173', status: 'local demo', size: [1900, 908] },
-    description: `
-  <p><strong>Data Structures</strong> is an interactive platform to see, understand and play with 14 fundamental data structures. The interface is in Portuguese.</p>
-  <br>
-  <p><strong>Every structure has four views:</strong></p>
-  <ul>
-    <li> - <strong>Explanation:</strong> how it works, when to use it and the time complexity of each operation.</li>
-    <li> - <strong>Diagram:</strong> a static visual of the internal layout.</li>
-    <li> - <strong>Animation:</strong> an interactive playground to run operations and watch each step.</li>
-    <li> - <strong>Code:</strong> the tested TypeScript implementation, its unit tests and a Python version.</li>
-  </ul>
-  <br>
-  <p><strong>Structures covered:</strong></p>
-  <ul>
-    <li> - <strong>Linear:</strong> Array, Linked List, Stack, Queue, Deque.</li>
-    <li> - <strong>Hashing:</strong> HashMap, Bloom Filter.</li>
-    <li> - <strong>Trees:</strong> Tree, Binary Search Tree, Heap (min / max), Trie.</li>
-    <li> - <strong>Graphs & Sets:</strong> Graph, Disjoint Set (Union-Find).</li>
-    <li> - <strong>Composite:</strong> LRU Cache.</li>
-  </ul>
-  <br>
-`,
-    decisionsTitle: 'Technical highlights',
-    decisions: [
-      {
-        title: 'What you read is what is tested',
-        text: 'The Code tab renders the real source files (TypeScript, tests and Python) with highlight.js, so the code on screen is exactly the code under test.',
-      },
-      {
-        title: 'Animations without libraries',
-        text: 'Every animation is built with plain SVG and reactive state, without any animation library.',
-      },
-      {
-        title: 'Tested in two languages',
-        text: 'Vitest unit tests cover every data structure, and the Python versions are checked in CI through assert-based examples.',
-      },
-      {
-        title: 'One chunk per structure',
-        text: 'Vue Router lazy-loads each structure as its own chunk, so visitors only download the structure they open.',
-      },
-    ],
-    technologies: [
-      { name: 'Vue 3', icon: vueIcon },
-      { name: 'TypeScript', icon: typescriptIcon },
-      { name: 'Vite', icon: viteIcon },
-      { name: 'Tailwind CSS 4', icon: tailwindIcon },
-      { name: 'Vue Router' },
-      { name: 'highlight.js' },
-      { name: 'Vitest', icon: vitestIcon },
-      { name: 'Python', icon: pythonIcon },
       { name: 'Vercel', icon: vercelIcon },
     ]
   },

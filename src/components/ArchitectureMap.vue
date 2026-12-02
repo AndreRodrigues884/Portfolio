@@ -10,27 +10,22 @@
 
       <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Choose a request">
         <span class="font-mono text-[11px] text-faint mr-1">// follow a request</span>
-        <button
+        <Button
           v-for="(sc, key) in S"
           :key="key"
-          @click="pickScenario(key)"
+          size="sm"
+          :variant="key === scenario ? 'default' : 'outline'"
+          class="font-mono text-[12px] font-normal"
           :aria-pressed="key === scenario"
-          :class="[
-            'font-mono text-[12px] px-3 py-1.5 border transition-colors cursor-pointer',
-            key === scenario ? 'border-teal text-teal bg-teal/10' : 'border-line text-dim hover:border-line-strong hover:text-text',
-          ]"
-        >{{ CHIPS[key] }}</button>
+          @click="pickScenario(key)"
+        >{{ CHIPS[key] }}</Button>
       </div>
     </div>
 
     <div class="map-container">
       <div class="map-main">
         <!-- Map -->
-        <div class="map-scroll relative bg-surface border border-line">
-          <span class="corner tl"></span>
-          <span class="corner tr"></span>
-          <span class="corner bl"></span>
-          <span class="corner br"></span>
+        <div class="map-scroll relative rounded-xl border bg-card shadow-sm">
           <svg :viewBox="`0 0 ${VIEWBOX[0]} ${VIEWBOX[1]}`" role="img" :aria-label="ariaLabel">
             <g v-for="[x, y, w, h, label] in LANES" :key="label" class="lane">
               <rect :x="x" :y="y" :width="w" :height="h" rx="4" />
@@ -68,7 +63,7 @@
 
         <!-- Reading panel -->
         <aside class="map-panel flex flex-col gap-3">
-          <div class="bg-surface border border-line p-5">
+          <div class="rounded-xl border bg-card shadow-sm p-5">
             <p class="flex justify-between gap-2 font-mono text-[11px] text-faint mb-2">
               <span class="truncate">{{ S[scenario].name }}</span>
               <span class="shrink-0">step <span class="text-teal">{{ step + 1 }}</span> / {{ steps.length }}</span>
@@ -81,17 +76,22 @@
               </div>
             </Transition>
             <div class="flex flex-wrap items-center gap-2 mt-4">
-              <button @click="prev" :disabled="step === 0" class="map-btn">&larr; back</button>
-              <button @click="next" class="map-btn map-btn-primary">{{ step === steps.length - 1 ? 'start again' : 'next step →' }}</button>
-              <button @click="togglePlay" class="map-btn">{{ playing ? '❚❚ pause' : '▶ play' }}</button>
-              <div class="flex-1 min-w-[60px] h-[3px] bg-line overflow-hidden" aria-hidden="true">
+              <Button variant="outline" size="sm" :disabled="step === 0" @click="prev"><ChevronLeft /> Back</Button>
+              <Button size="sm" @click="next">
+                <template v-if="step === steps.length - 1"><RotateCcw /> Start again</template>
+                <template v-else>Next step <ChevronRight /></template>
+              </Button>
+              <Button variant="ghost" size="icon-sm" :aria-label="playing ? 'Pause' : 'Play'" @click="togglePlay">
+                <Pause v-if="playing" /><Play v-else />
+              </Button>
+              <div class="flex-1 min-w-[60px] h-[3px] rounded-full bg-muted overflow-hidden" aria-hidden="true">
                 <i class="block h-full bg-teal transition-[width] duration-300" :style="{ width: `${((step + 1) / steps.length) * 100}%` }"></i>
               </div>
             </div>
           </div>
 
-          <div class="bg-surface border border-line p-5">
-            <p class="font-mono text-[11px] mb-2" :style="{ color: `var(--${node.layer})` }">// {{ LAYER[node.layer] }}</p>
+          <div class="rounded-xl border bg-card shadow-sm p-5">
+            <p class="font-mono text-[11px] mb-2" :style="{ color: layerText(node.layer) }">// {{ LAYER[node.layer] }}</p>
             <h3 class="font-display text-[17px] font-semibold text-text leading-snug mb-2">{{ node.title }}</h3>
             <div class="flex flex-col gap-0.5 text-[12px] text-faint mb-2">
               <span v-if="node.file">File: <span class="font-mono text-dim">{{ node.file }}</span></span>
@@ -112,7 +112,7 @@
         <p class="text-[14px] text-dim">Only the subject changes (invoices, expenses, clients…).</p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <div v-for="cycle in CYCLES" :key="cycle.title" class="bg-surface border border-line p-5">
+        <div v-for="cycle in CYCLES" :key="cycle.title" class="rounded-xl border bg-card shadow-sm p-5">
           <h4 class="flex items-center gap-2 font-display text-[17px] font-semibold text-text">
             <i class="dot" :style="{ background: `var(--${cycle.layer})` }"></i>{{ cycle.title }}
           </h4>
@@ -128,13 +128,13 @@
               <span v-if="stage.fail" class="inline-block mt-1.5 font-mono text-[11px] px-2 py-[1px] border fail-tag">fails → {{ stage.fail }}</span>
             </li>
           </ol>
-          <p class="rich mt-3 p-3 bg-raised text-[13px] text-dim leading-relaxed" v-html="cycle.note"></p>
+          <p class="rich mt-3 p-3 rounded-md bg-muted text-[13px] text-dim leading-relaxed" v-html="cycle.note"></p>
         </div>
       </div>
     </div>
 
     <!-- Who decides what -->
-    <div v-if="RULES" class="bg-surface border border-line p-5">
+    <div v-if="RULES" class="rounded-xl border bg-card shadow-sm p-5">
       <h4 class="font-display text-[17px] font-semibold text-text mb-1">{{ RULES.title || 'Who decides what' }}</h4>
       <p class="text-[13px] text-dim mb-4">{{ RULES.intro }}</p>
       <div class="overflow-x-auto">
@@ -156,6 +156,8 @@
 
 <script setup>
 import { ref, reactive, computed, watch, nextTick, onMounted, onUnmounted } from 'vue'
+import { ChevronLeft, ChevronRight, RotateCcw, Play, Pause } from '@lucide/vue'
+import { Button } from '@/components/ui/button'
 
 // `map` is a data module such as src/data/saldoArchitecture.js. It is read once,
 // so give the component a :key when the map can change while mounted.
@@ -167,6 +169,9 @@ const { LAYER, N, H, EDGES, S, LANES, EDGE_LABELS, CYCLES, RULES, LEGEND, CHIPS,
 
 // Layer colours become CSS variables (--ng, --sp, …) used by nodes, legend and rails
 const ruleHeaders = RULES?.headers || ['Example', 'Angular (helps the user)', 'Spring Boot (decides)']
+
+// Layer colours are tuned for small marks; mixed with the text colour they stay legible as text in both themes
+const layerText = (layer) => `color-mix(in oklab, var(--${layer}) 60%, var(--foreground))`
 
 const colorVars = Object.fromEntries(Object.entries(COLORS).map(([k, v]) => [`--${k}`, v]))
 
@@ -297,6 +302,7 @@ onUnmounted(() => { stop(); cancelAnimationFrame(frame); observer?.disconnect() 
   margin: 0;
   background: var(--color-bg);
   border: 1px solid var(--color-line);
+  border-radius: calc(var(--radius) - 2px);
   padding: 10px 12px;
   overflow-x: auto;
   font-family: var(--font-mono);
@@ -306,19 +312,6 @@ onUnmounted(() => { stop(); cancelAnimationFrame(frame); observer?.disconnect() 
   white-space: pre;
 }
 
-.map-btn {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  padding: 6px 10px;
-  border: 1px solid var(--color-line);
-  color: var(--color-dim);
-  cursor: pointer;
-  transition: color 0.15s, border-color 0.15s;
-}
-.map-btn:hover:not(:disabled) { color: var(--color-text); border-color: var(--color-line-strong); }
-.map-btn:disabled { opacity: 0.35; cursor: default; }
-.map-btn-primary { border-color: var(--color-teal); color: var(--color-teal); }
-.map-btn-primary:hover:not(:disabled) { color: var(--color-teal-hover); border-color: var(--color-teal-hover); }
 
 /* Numbered lifecycle rail */
 .cycle { list-style: none; margin: 0; padding: 0; }
